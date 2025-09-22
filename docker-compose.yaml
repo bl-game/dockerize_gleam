@@ -1,0 +1,18 @@
+services:
+  server_app:
+   container_name: server_app
+   build: ./webtest
+   restart: unless-stopped
+   ports:
+     - "3000:8000"
+
+  nginx:
+   image: nginx:stable-alpine
+   container_name: server_nginx
+   ports:
+    - "80:80"
+   volumes:
+    - ./nginx/nginx.conf:/etc/nginx/conf.d/nginx.conf
+   depends_on:
+    - server_app
+    
